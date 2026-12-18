@@ -37,8 +37,8 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:spa
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
-.prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
-.prod svg{width:96px;height:96px}
+.prod{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}
+.prod img{display:block;width:132px;height:132px;object-fit:contain;border-radius:10px}
 .tag{display:inline-block;font-weight:900;border-radius:6px;padding:0 8px;color:#fff;background:var(--ink);margin-right:6px}
 .roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .role-btn{display:block;text-align:left;border:0;border-radius:14px;padding:16px 18px;color:#fff;text-decoration:none;min-height:88px}
@@ -77,7 +77,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .links code{font-size:13px;overflow-wrap:anywhere;color:var(--sub)}
 footer{border-top:3px solid var(--ink)}
 [hidden]{display:none!important}
-@media(max-width:600px){table{font-size:14px}.prod{grid-template-columns:72px minmax(0,1fr)}.prod svg{width:72px;height:72px}}
+@media(max-width:600px){table{font-size:14px}.prod{grid-template-columns:96px minmax(0,1fr)}.prod img{width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>
@@ -90,24 +90,16 @@ footer{border-top:3px solid var(--ink)}
 .mx td input{min-width:160px;font-size:15px;padding:6px}
 .mark-ok{color:var(--teal);font-weight:900}.mark-ng{color:var(--claret);font-weight:900}
 .strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.chip{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--pc);border-radius:12px;padding:8px 12px}
-.chip svg{width:52px;height:52px}
+.chip{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--pc);border-radius:12px;padding:8px 12px}
+.chip img{display:block;width:72px;height:72px;object-fit:contain;border-radius:7px}
 .chip b{display:block;line-height:1.35}
 .chip span{display:block;font-size:14px;color:var(--sub);line-height:1.45}
 .scene{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;max-width:880px}
-.scene svg{display:block;width:100%;height:auto;background:#f7e9e2}
-.bubble{position:relative;margin:0;padding:16px 20px 14px;border-top:1.5px solid var(--line);min-height:118px}
-.bubble .who{font-weight:900;font-size:15px;color:var(--sub)}
-.bubble .who b{color:var(--sc,var(--ink))}
-.bubble .txt{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.6;white-space:pre-line}
-.sc-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 20px 16px}
+.scene video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101922;object-fit:contain}
+.sc-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px 16px}
 .sc-ctrl label{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:700;min-height:44px}
 .sc-ctrl input[type=checkbox]{width:20px;height:20px}
 .sc-ctrl .cnt{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
-.talk .mouth{animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
-.nameplate rect{fill:#fff;stroke:#3b2a20;stroke-width:2}
-.nameplate.on rect{fill:#ffd34d}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .script li{margin-bottom:6px}
 .callout{background:var(--panel);border:2px dashed var(--teal);border-radius:14px;padding:14px 18px}
@@ -167,12 +159,8 @@ footer{border-top:3px solid var(--ink)}
     <h2>社長との部署会議</h2>
     <p class="note">再生を押すと、社長とあなたの部署の部長が話し始めます。会議で何が話されたかを、ほかの部署に伝えましょう。</p>
     <div class="scene">
-      <svg id="scsvg" viewBox="0 0 640 280" role="img" aria-label="会議室で社長と部長が向かい合って話している"></svg>
-      <div class="bubble" id="bubble" style="--sc:var(--ink)">
-        <div class="who" id="bwho">会議の前</div>
-        <div class="txt" id="btxt" aria-hidden="true">▶ 再生を押すと、会議が始まります。</div>
-        <div class="sr" id="blive" aria-live="polite"></div>
-      </div>
+      <video id="scVideo" controls playsinline preload="metadata" poster="images/meeting.png" aria-label="社長との部署会議"></video>
+      <div class="sr" id="blive" aria-live="polite"></div>
       <div class="sc-ctrl">
         <button type="button" id="scPlay">▶ 再生</button>
         <button type="button" id="scPrev" aria-label="前のせりふ">前へ</button>
@@ -181,6 +169,7 @@ footer{border-top:3px solid var(--ink)}
         <label><input type="checkbox" id="scVoice"> 声で読み上げる</label>
         <span class="cnt" id="scCnt"></span>
       </div>
+      <p class="note" style="padding:0 20px">動画は字幕付きです。音声を聞く場合は「声で読み上げる」を選んでください（端末の日本語音声に依存します）。</p>
     </div>
     <details style="margin-top:14px;max-width:880px">
       <summary>会議のせりふを全部読む</summary>
@@ -247,10 +236,10 @@ footer{border-top:3px solid var(--ink)}
 <script>
 {
 const P=[
- {k:'A',name:'たんぱくグミ「ぐみプロ」',short:'たんぱくグミ',d:'1袋でたんぱく質10g。手軽に食べられる高たんぱくのグミ。',c:'#0d7680',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M24 10h48l6 74H18z" fill="#0d7680"/><path d="M24 10h48l1 10H23z" fill="#095a62"/><circle cx="40" cy="52" r="9" fill="#ffd34d"/><circle cx="57" cy="47" r="8" fill="#ff7aa5"/><circle cx="52" cy="64" r="8" fill="#fff"/></svg>'},
- {k:'B',name:'冷凍スイーツ「ひんやりチーズケーキバー」',short:'冷凍チーズケーキバー',d:'棒つきで食べられる、冷凍のチーズケーキ。コンビニの冷凍ケース向け。',c:'#c4530f',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="44" y="60" width="8" height="30" rx="3" fill="#d9b48a"/><rect x="26" y="8" width="44" height="58" rx="10" fill="#f7e2a8"/><rect x="26" y="50" width="44" height="16" rx="6" fill="#b97a3c"/><path d="M30 20h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'},
- {k:'C',name:'ご当地ポテトチップス「瀬戸内レモン塩」',short:'ご当地ポテトチップス',d:'地元産のレモンを使った、お土産向けのポテトチップス。',c:'#2b4fb8',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M20 8q28 6 56 0l-4 40 4 40q-28-6-56 0l4-40z" fill="#2b4fb8"/><ellipse cx="48" cy="48" rx="17" ry="12" fill="#ffd400"/><ellipse cx="48" cy="48" rx="11" ry="7" fill="#fff4a8"/></svg>'},
- {k:'D',name:'チョコレート「大人の抹茶生チョコ」',short:'抹茶生チョコ',d:'濃い抹茶を使った、少し高級な生チョコ。',c:'#4d6b2f',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="22" width="72" height="56" rx="8" fill="#3b2a20"/><g fill="#6f8f3a"><rect x="20" y="30" width="16" height="16" rx="3"/><rect x="40" y="30" width="16" height="16" rx="3"/><rect x="60" y="30" width="16" height="16" rx="3"/><rect x="20" y="52" width="16" height="16" rx="3"/><rect x="40" y="52" width="16" height="16" rx="3"/><rect x="60" y="52" width="16" height="16" rx="3"/></g></svg>'}
+ {k:'A',name:'たんぱくグミ「ぐみプロ」',short:'たんぱくグミ',d:'1袋でたんぱく質10g。手軽に食べられる高たんぱくのグミ。',c:'#0d7680',img:'images/A.png'},
+ {k:'B',name:'冷凍スイーツ「ひんやりチーズケーキバー」',short:'冷凍チーズケーキバー',d:'棒つきで食べられる、冷凍のチーズケーキ。コンビニの冷凍ケース向け。',c:'#c4530f',img:'images/B.png'},
+ {k:'C',name:'ご当地ポテトチップス「瀬戸内レモン塩」',short:'ご当地ポテトチップス',d:'地元産のレモンを使った、お土産向けのポテトチップス。',c:'#2b4fb8',img:'images/C.png'},
+ {k:'D',name:'チョコレート「大人の抹茶生チョコ」',short:'抹茶生チョコ',d:'濃い抹茶を使った、少し高級な生チョコ。',c:'#4d6b2f',img:'images/D.png'}
 ];
 const R=[
  {id:'kikaku',name:'経営企画部',color:'#990f3d',job:'会社全体の方向を考え、判断の「ものさし」をつくる部署',
@@ -340,72 +329,68 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch
 const copyText=(t,msg,ok)=>{try{navigator.clipboard.writeText(t).then(()=>msg.textContent=ok).catch(()=>msg.textContent='コピーできませんでした。手で選んでコピーしてください')}catch(e){msg.textContent='コピーできませんでした。手で選んでコピーしてください'}};
 
 /* 候補 */
-$('#prods').innerHTML=P.map(p=>`<div class="card prod">${p.svg}<div><h3><span class="tag" style="background:${p.c}">${p.k}</span>${p.name}</h3><p style="margin:0">${p.d}</p></div></div>`).join('');
-const stripHTML=P.map(p=>`<div class="chip" style="--pc:${p.c}">${p.svg}<div><b><span class="tag" style="background:${p.c}">${p.k}</span>${p.short}</b><span>${p.d}</span></div></div>`).join('');
+$('#prods').innerHTML=P.map(p=>`<div class="card prod"><img src="${p.img}" alt="" width="132" height="132"><div><h3><span class="tag" style="background:${p.c}">${p.k}</span>${p.name}</h3><p style="margin:0">${p.d}</p></div></div>`).join('');
+const stripHTML=P.map(p=>`<div class="chip" style="--pc:${p.c}"><img src="${p.img}" alt="" width="72" height="72"><div><b><span class="tag" style="background:${p.c}">${p.k}</span>${p.short}</b><span>${p.d}</span></div></div>`).join('');
 $('#strip').innerHTML=stripHTML;$('#strip2').innerHTML=stripHTML;
 $('#rolebtns').innerHTML=R.map(r=>`<a class="role-btn" style="background:${r.color}" href="#${r.id}"><b>${r.name}</b><span>${r.job}</span></a>`).join('');
 
 /* 会議シーン */
-const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SC_START={"kikaku":[0.0,11.0,21.333333,34.133333,47.2,57.133333],"marke":[0.0,7.2,22.266667,36.0,47.933333,59.866667],"eigyo":[0.0,4.733333,13.733333,31.733333,44.533333,54.0,60.533333,70.466667],"kaihatsu":[0.0,5.866667,20.066667,33.133333,42.8,55.4,61.266667,79.266667],"keiri":[0.0,7.866667,21.4,30.866667,36.066667,45.533333]};
+const video=$('#scVideo');
 const hasVoice='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 if(!hasVoice){$('#scVoice').closest('label').hidden=true}
-const person=(id,x,suit,hair,glasses,label)=>`
- <g id="${id}">
-  <path d="M${x-78} 262 Q${x-74} 182 ${x} 176 Q${x+74} 182 ${x+78} 262 Z" fill="${suit}"/>
-  <path d="M${x-20} 178 L${x} 210 L${x+20} 178 Z" fill="#fff"/>
-  <path d="M${x-6} 184 L${x+6} 184 L${x+9} 232 L${x} 242 L${x-9} 232 Z" fill="${id==='p-shacho'?'#990f3d':'#1a1817'}"/>
-  <rect x="${x-12}" y="150" width="24" height="30" rx="8" fill="#f1c7a8"/>
-  <ellipse cx="${x}" cy="124" rx="36" ry="40" fill="#f6d2b6"/>
-  ${hair}
-  <circle cx="${x-13}" cy="126" r="4" fill="#1a1817"/><circle cx="${x+13}" cy="126" r="4" fill="#1a1817"/>
-  ${glasses?`<g fill="none" stroke="#3b2a20" stroke-width="2.5"><circle cx="${x-13}" cy="126" r="10"/><circle cx="${x+13}" cy="126" r="10"/><path d="M${x-3} 126h6"/></g>`:''}
-  <ellipse class="mouth" cx="${x}" cy="148" rx="8" ry="4" fill="#8c2f2f"/>
-  <g class="nameplate" id="${id}-np"><rect x="${x-54}" y="212" width="108" height="34" rx="6"/><text x="${x}" y="235" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1817">${label}</text></g>
- </g>`;
+let SC=[],starts=[],scI=-1,curRole=null,spokenIndex=-1,started=false;
+const scStopVoice=()=>{spokenIndex=-1;if(hasVoice){try{speechSynthesis.cancel()}catch(e){}}};
+const scUI=()=>{
+ $('#scPlay').textContent=video.paused?(video.ended?'▶ もう一度':'▶ 再生'):'一時停止';
+ $('#scCnt').textContent=scI<0?`全${SC.length}せりふ`:`${scI+1} / ${SC.length}`;
+ $('#scPrev').disabled=scI<=0;$('#scNext').disabled=!SC.length||scI>=SC.length-1;
+};
+const sayLine=i=>{
+ if(!hasVoice||!$('#scVoice').checked||video.paused||video.seeking||spokenIndex===i)return;
+ scStopVoice();
+ const [who,t]=SC[i];spokenIndex=i;
+ try{const u=new SpeechSynthesisUtterance(t.replace(/\n/g,' '));u.lang='ja-JP';u.rate=1.05;u.pitch=who==='社長'?0.8:1.15;
+ const v=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));if(v.length)u.voice=v[who==='社長'?0:Math.min(1,v.length-1)];
+ speechSynthesis.speak(u)}catch(e){}
+};
+const syncLine=()=>{
+ if(!started||!SC.length||video.seeking||!curRole)return;
+ let i=0;while(i+1<starts.length&&video.currentTime>=starts[i+1]-0.001)i++;
+ if(scI!==i){scI=i;const [who,t]=SC[i];$('#blive').textContent=(who==='社長'?'社長':curRole.name+'の部長')+'：'+t}
+ sayLine(i);scUI();
+};
 const drawScene=r=>{
- const hairS=`<path d="M164 112 Q166 78 200 78 Q234 78 236 112 Q228 94 200 94 Q172 94 164 112Z" fill="#c9c4bf"/><path d="M164 112 q-4 16 2 26M236 112 q4 16 -2 26" stroke="#c9c4bf" stroke-width="7" fill="none" stroke-linecap="round"/>`;
- const hairB=`<path d="M402 120 Q400 80 440 78 Q480 80 478 120 Q470 98 440 96 Q410 98 402 120Z" fill="#2a201c"/>`;
- $('#scsvg').innerHTML=`
-  <rect width="640" height="280" fill="#f7e9e2"/>
-  <rect x="24" y="22" width="120" height="96" rx="6" fill="#bfe3ec" stroke="#fff" stroke-width="6"/><path d="M84 22v96M24 70h120" stroke="#fff" stroke-width="4"/>
-  <rect x="245" y="12" width="150" height="66" rx="6" fill="#fff" stroke="#d9bfb4" stroke-width="3"/>
-  <text x="320" y="38" text-anchor="middle" font-size="14" fill="#5b524e">部署会議</text>
-  <text x="320" y="64" text-anchor="middle" font-size="17" font-weight="900" fill="${r.color}">${r.name}</text>
-  <rect x="512" y="40" width="96" height="70" rx="6" fill="#efd9cf"/><path d="M528 96l18-24 14 14 16-22 16 32" stroke="${r.color}" stroke-width="4" fill="none"/>
-  ${person('p-shacho',200,'#2f3a55',hairS,true,'社長')}
-  ${person('p-bucho',440,r.color,hairB,false,'部長')}
-  <rect x="0" y="252" width="640" height="28" fill="#8a5a3c"/><rect x="0" y="252" width="640" height="6" fill="#a8734f"/>`;
+ starts=SC_START[r.id];scI=-1;started=false;
+ video.src='videos/'+r.id+'.mp4';video.setAttribute('aria-label',r.name+'：社長との部署会議');
+ video.load();scUI();
 };
-let SC=[],scI=-1,playing=false,tType=null,tWait=null,curRole=null;
-const scStopTimers=()=>{clearInterval(tType);clearTimeout(tWait);tType=tWait=null;if(hasVoice){try{speechSynthesis.cancel()}catch(e){}}};
-const setTalk=w=>{['p-shacho','p-bucho'].forEach(id=>{const g=document.getElementById(id);if(g)g.classList.toggle('talk',w===id)})};
-const setPlate=w=>{['p-shacho','p-bucho'].forEach(id=>{const g=document.getElementById(id+'-np');if(g)g.classList.toggle('on',w===id)})};
-const scUI=()=>{$('#scPlay').textContent=playing?'一時停止':(scI>=SC.length-1&&scI>=0?'▶ もう一度':'▶ 再生');$('#scCnt').textContent=scI<0?`全${SC.length}せりふ`:`${scI+1} / ${SC.length}`;$('#scPrev').disabled=scI<=0;$('#scNext').disabled=scI>=SC.length-1};
-const afterLine=()=>{setTalk(null);if(!playing)return;
- if(scI>=SC.length-1){playing=false;scUI();return}
- tWait=setTimeout(()=>showLine(scI+1),900)};
-const showLine=i=>{scStopTimers();scI=i;const [who,t]=SC[i];const id=who==='社長'?'p-shacho':'p-bucho';
- const label=who==='社長'?'社長':curRole.name+'の部長';
- $('#bubble').style.setProperty('--sc',who==='社長'?'#2f3a55':curRole.color);
- $('#bwho').innerHTML=`<b>${esc(label)}</b>`;$('#blive').textContent=label+'：'+t;
- setPlate(id);setTalk(id);scUI();
- const box=$('#btxt');const useVoice=playing&&hasVoice&&$('#scVoice').checked;
- let typedDone=false,spoken=!useVoice;
- const finish=()=>{if(typedDone&&spoken){if(!useVoice)tWait=setTimeout(afterLine,1200+t.length*35);else afterLine()}};
- if(useVoice){try{const u=new SpeechSynthesisUtterance(t.replace(/\n/g,' '));u.lang='ja-JP';u.rate=1.05;u.pitch=who==='社長'?0.8:1.15;
-   const v=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));if(v.length)u.voice=v[who==='社長'?0:Math.min(1,v.length-1)];
-   u.onend=()=>{spoken=true;finish()};u.onerror=()=>{spoken=true;finish()};speechSynthesis.speak(u)}catch(e){spoken=true}}
- if(reduce){box.textContent=t;typedDone=true;if(!useVoice)setTalk(null);finish();return}
- let n=0;box.textContent='';
- tType=setInterval(()=>{n+=1;box.textContent=t.slice(0,n);if(n>=t.length){clearInterval(tType);tType=null;typedDone=true;if(!useVoice)setTalk(null);finish()}},55);
+const scReset=()=>{
+ SC=[];starts=[];scI=-1;started=false;scStopVoice();video.pause();
+ if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}
+ $('#blive').textContent='';scUI();
 };
-const scReset=()=>{scStopTimers();playing=false;scI=-1;setTalk(null);setPlate(null);$('#bwho').textContent='会議の前';$('#btxt').textContent='▶ 再生を押すと、会議が始まります。';$('#blive').textContent='';scUI()};
-$('#scPlay').addEventListener('click',()=>{
- if(playing){playing=false;scStopTimers();setTalk(null);if(scI>=0)$('#btxt').textContent=SC[scI][1];scUI();return}
- playing=true;showLine(scI<0||scI>=SC.length-1?0:scI+1)});
-$('#scNext').addEventListener('click',()=>{if(scI<SC.length-1){showLine(scI+1)}});
-$('#scPrev').addEventListener('click',()=>{if(scI>0){showLine(scI-1)}});
-$('#scTop').addEventListener('click',()=>{const p=playing;scReset();if(p){playing=true;showLine(0)}});
+const goLine=i=>{
+ if(i<0||i>=starts.length)return;
+ scStopVoice();started=true;scI=i;
+ const [who,t]=SC[i];$('#blive').textContent=(who==='社長'?'社長':curRole.name+'の部長')+'：'+t;
+ const url=video.getAttribute('src');
+ const seek=()=>{if(video.getAttribute('src')!==url)return;video.currentTime=starts[i]+0.02;scUI()};
+ if(video.readyState<1){video.addEventListener('loadedmetadata',seek,{once:true})}else{seek()}
+ scUI();
+};
+video.addEventListener('play',()=>{started=true;syncLine();scUI()});
+video.addEventListener('pause',()=>{scStopVoice();scUI()});
+video.addEventListener('seeking',()=>{started=true;scStopVoice()});
+video.addEventListener('seeked',syncLine);
+video.addEventListener('timeupdate',syncLine);
+video.addEventListener('ended',()=>{scStopVoice();scUI()});
+$('#scPlay').addEventListener('click',()=>{if(!SC.length)return;if(!video.paused){video.pause();return}
+ if(video.ended)goLine(0);started=true;video.play().catch(()=>{scUI()})});
+$('#scNext').addEventListener('click',()=>{if(scI<SC.length-1)goLine(scI+1)});
+$('#scPrev').addEventListener('click',()=>{if(scI>0)goLine(scI-1)});
+$('#scTop').addEventListener('click',()=>{if(SC.length)goLine(0)});
+$('#scVoice').addEventListener('change',()=>{scStopVoice();if(!video.paused)syncLine()});
 
 /* 自分用メモ */
 const selfKey=()=>'shinshohin3-self-'+curRole.id;
