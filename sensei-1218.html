@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新商品会議の謎 講師用</title>
+<meta name="claude:search" content="協力型謎解きグループワーク「新商品会議の謎」の講師用ページ。45分の進め方、グループ人数ごとの部署の割り振り、書記が共有するワークシートの使い方、部署ごとの学生用リンクのコピー（学生用ページのアドレスを変更可）、会議タイマー、困ったときのヒント、答え（冷凍チーズケーキバーをライン増設で出す）と消去表、振り返りの問い、グループディスカッションで見られる力、5つの仕事の説明。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--panel:light-dark(#fff8f5,#2a201c);--ink:light-dark(#1a1817,#f3ebe7);--sub:light-dark(#5b524e,#c9bdb7);
+--line:light-dark(#e9c4ba,#4a3a34);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--acc:var(--claret)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:0 0 14px;font-weight:900}
+h3{font-size:19px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+small,.note{font-size:14px;color:var(--sub)}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:88px;resize:vertical}
+header.top{border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.co{font-weight:700;color:var(--sub)}
+.grid{display:grid;gap:clamp(16px,3vw,32px)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.prod svg{width:96px;height:96px}
+.tag{display:inline-block;font-weight:900;border-radius:6px;padding:0 8px;color:#fff;background:var(--ink);margin-right:6px}
+.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.role-btn{display:block;text-align:left;border:0;border-radius:14px;padding:16px 18px;color:#fff;text-decoration:none;min-height:88px}
+.role-btn b{display:block;font-size:21px}
+.role-btn span{font-size:14px;opacity:.95}
+.role-btn:hover{filter:brightness(1.1);color:#fff}
+.rules li{margin-bottom:6px}
+.hero{color:#fff}
+.hero .who{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.1;margin:4px 0 10px}
+.hero p{max-width:760px}
+.hero a{color:#fff}
+.doc{margin-bottom:16px}
+.doc h3{display:flex;gap:8px;align-items:center}
+.doc h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--rc,var(--teal));flex:none}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.say{border-left:5px solid var(--rc);padding:6px 14px;margin:14px 0;font-weight:700}
+details{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:16px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.lab{display:block;font-weight:700;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer{font-size:clamp(56px,10vw,96px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.answer{border:3px solid var(--claret)}
+.big{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.3}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow div{flex:1 1 120px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.flow b{display:block;font-size:20px}
+.links li{margin-bottom:10px}
+.links code{font-size:13px;overflow-wrap:anywhere;color:var(--sub)}
+footer{border-top:3px solid var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.prod{grid-template-columns:72px minmax(0,1fr)}.prod svg{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.mx td,.mx th{text-align:center;vertical-align:middle}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx button{min-width:52px;min-height:44px;padding:4px 10px;font-size:20px;justify-content:center}
+.mx button.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.mx button.ng{background:var(--claret);border-color:var(--claret);color:#fff}
+.mx th input{min-width:96px;font-size:15px;padding:6px;text-align:center;font-weight:700}
+.mx td input{min-width:160px;font-size:15px;padding:6px}
+.mark-ok{color:var(--teal);font-weight:900}.mark-ng{color:var(--claret);font-weight:900}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.chip{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--pc);border-radius:12px;padding:8px 12px}
+.chip svg{width:52px;height:52px}
+.chip b{display:block;line-height:1.35}
+.chip span{display:block;font-size:14px;color:var(--sub);line-height:1.45}
+.scene{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;max-width:880px}
+.scene svg{display:block;width:100%;height:auto;background:#f7e9e2}
+.bubble{position:relative;margin:0;padding:16px 20px 14px;border-top:1.5px solid var(--line);min-height:118px}
+.bubble .who{font-weight:900;font-size:15px;color:var(--sub)}
+.bubble .who b{color:var(--sc,var(--ink))}
+.bubble .txt{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.6;white-space:pre-line}
+.sc-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 20px 16px}
+.sc-ctrl label{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:700;min-height:44px}
+.sc-ctrl input[type=checkbox]{width:20px;height:20px}
+.sc-ctrl .cnt{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.talk .mouth{animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
+.nameplate rect{fill:#fff;stroke:#3b2a20;stroke-width:2}
+.nameplate.on rect{fill:#ffd34d}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.script li{margin-bottom:6px}
+.callout{background:var(--panel);border:2px dashed var(--teal);border-radius:14px;padding:14px 18px}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:20px">
+  <div class="wrap">
+    <div>
+      <div class="co">はるかぜ食品 新商品会議</div>
+      <h1>新商品会議の謎 講師用</h1>
+    </div>
+    <p class="note" style="margin:0;max-width:360px">このページには答えがのっています。学生には送らず、講師だけが開いてください。</p>
+  </div>
+</header>
+
+<main>
+  <section class="band"><div class="wrap grid g2">
+    <div>
+      <h2>進め方（約45分）</h2>
+      <div class="flow">
+        <div><b>5分</b>状況説明と部署・書記決め</div>
+        <div><b>5分</b>会議シーンを見て資料を読む</div>
+        <div><b>15分</b>会議</div>
+        <div><b>5分</b>結論の発表</div>
+        <div><b>15分</b>答え合わせと振り返り</div>
+      </div>
+      <h3 style="margin-top:20px">グループの人数</h3>
+      <ul class="rules">
+        <li><b>5人：</b>1人1部署。</li>
+        <li><b>4人：</b>経営企画部は置かず、経営企画部のリンクを全員に送る（全員が条件を知った状態で始める）。</li>
+        <li><b>6人：</b>営業部を2人にする。</li>
+      </ul>
+      <h3>書記とワークシート</h3>
+      <ul class="rules">
+        <li>グループで1人、書記を決める。資料が短い<b>経理部の人</b>がおすすめ。</li>
+        <li>書記は部署の画面とは別に、下の「グループのワークシート」を新しいタブで開き、<b>そのタブだけ</b>を画面共有する。ワークシートにはヒントがないので、共有しても答えはばれない。</li>
+        <li>ほかの人は、書記に「そこは×にして」「条件2は設備予算」のように口で伝える。</li>
+        <li>終わったら書記が「まとめてコピー」で提出先に貼る。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>会議タイマー</h2>
+      <div class="card">
+        <div class="timer" id="tm" aria-live="off">15:00</div>
+        <div class="row" style="margin-top:12px">
+          <label for="tmin" class="note">分数</label>
+          <select id="tmin" style="width:auto"><option>10</option><option selected>15</option><option>20</option><option>25</option></select>
+          <button id="tstart" type="button">スタート</button>
+          <button id="treset" type="button">リセット</button>
+        </div>
+      </div>
+      <h3 style="margin-top:20px">困っているグループへのヒント（順に出す）</h3>
+      <ol class="steps">
+        <li>「経営企画部の条件を、全員が知っていますか？」</li>
+        <li>「候補が全部消えてしまったなら、まだだれかが言っていない情報があるはずです」</li>
+        <li>「開発・生産部に、ほかの作り方がないか聞いてみよう」</li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="band" style="background:var(--panel);border-block:1.5px solid var(--line)"><div class="wrap">
+    <h2>学生に送るリンク</h2>
+    <p class="note">ブレイクアウトルームのチャットに、1人ずつ部署のリンクを送ります。学生用ページのアドレスが違うときは、下の欄を直してください（この画面に保存されます）。</p>
+    <label class="lab" for="base">学生用ページのアドレス</label>
+    <div class="row"><input id="base" style="flex:1 1 320px"><button type="button" id="baseReset">元に戻す</button></div>
+    <ul class="links" id="links" style="margin-top:16px;padding-left:0;list-style:none"></ul>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">答えと解説</h2><button id="showAns" type="button" aria-expanded="false">答えを表示する</button></div>
+    <div id="ans" hidden style="margin-top:20px">
+      <div class="card answer">
+        <p class="note">正解</p>
+        <p class="big">B 冷凍チーズケーキバー。ただし、冷凍ラインを1本増やして出す。</p>
+        <p style="margin:0">今のラインでは1か月10万個しか作れず、コンビニの条件（1か月20万個）に届かない。開発・生産部の「ライン増設」を使うと、5か月で1か月25万個まで作れて、費用2,500万円も設備予算の残り3,000万円に収まる。</p>
+      </div>
+      <h3 style="margin-top:24px">消去表（○は条件を満たす、×は満たさない）</h3>
+      <div class="scroll"><table class="mx" id="anstbl"></table></div>
+      <p class="note">×の横の名前は、その理由を知っている部署。どの×も、2つの部署の情報を組み合わせないと出てこない。</p>
+      <h3 style="margin-top:24px">答えが見えていく流れ（よくある順）</h3>
+      <ol class="steps">
+        <li>マーケティング部の話で「20代にいちばん人気のAだ」となる。</li>
+        <li>開発・生産部の「機械が届くまで9か月」と経営企画部の「4月発売」で、Aが消える。</li>
+        <li>マーケティング部のお客さんの年代で、CとDも消える。</li>
+        <li>残ったBも、営業部の「1か月20万個」と開発・生産部の「10万個まで」で消えて、全部なくなる。</li>
+        <li>「何か足りない」と気づいて聞き直し、開発・生産部の「ライン増設」と経理部の「予算の残り」で、Bが復活する。</li>
+      </ol>
+      <p class="note">開発・生産部の会議シーンでは、社長に聞かれて初めて増設の話が出る。その人が自分から言わないと、全部消えたところで止まる。「全部ダメだった」で終わるか、「だれか言っていないことはない？」と聞き直せるかが分かれ目。</p>
+    </div>
+  </div></section>
+
+  <section class="band" style="background:var(--panel);border-block:1.5px solid var(--line)"><div class="wrap grid g2">
+    <div>
+      <h2>振り返りの問い</h2>
+      <ol class="steps">
+        <li>答えが見えたのは、だれのどの情報がそろった瞬間でしたか。</li>
+        <li>聞かれるまで言わなかった情報はありましたか。なぜ言わなかったのでしょう。</li>
+        <li>候補が全部消えたとき、グループはどう動きましたか。</li>
+        <li>会社の目標は「10〜20代のお客さんを増やす」。Aは今回は選べなかったけど、来年秋に出すには何を準備すればいいでしょう。</li>
+      </ol>
+      <h3 style="margin-top:20px">グループディスカッションで見られる力とのつながり</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>見られる力</th><th>このワークでの姿</th></tr></thead>
+        <tbody>
+          <tr><td>発信</td><td>自分の情報を、聞かれる前に、相手がわかる形で出した</td></tr>
+          <tr><td>傾聴・質問</td><td>ほかの部署から必要な情報を引き出した</td></tr>
+          <tr><td>協調性</td><td>自分の部署の好みで押し切らなかった</td></tr>
+          <tr><td>問題解決</td><td>条件を表に整理し、行き詰まったら前提を疑った</td></tr>
+          <tr><td>時間管理</td><td>時間内に結論と理由をまとめた</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>キャリアとのつながり：5つの仕事</h2>
+      <div id="jobs"></div>
+      <h3 style="margin-top:20px">もう一歩進めるなら（5分）</h3>
+      <ul class="rules">
+        <li>正解のあと「Aを来年秋に出すための計画」を、各部署の立場から1つずつ出し合う。</li>
+        <li>部署の画面の画面共有は禁止。共有してよいのは書記のワークシートだけ。</li>
+      </ul>
+    </div>
+  </div></section>
+</main>
+
+<footer class="band" style="padding-block:18px"><div class="wrap note">会社・商品・数字はすべて授業用の架空のものです。</div></footer>
+
+<script>
+{
+const R=[
+ {id:'kikaku',name:'経営企画部',color:'#990f3d',job:'会社全体の方向を考え、判断の「ものさし」をつくる部署',care:'会社のルールと将来の方向に合っているか'},
+ {id:'marke',name:'マーケティング部',color:'#0d7680',job:'市場とお客さんの気持ちを調べ、売れる仕組みを考える部署',care:'お客さんに選ばれるか、話題になるか'},
+ {id:'eigyo',name:'営業部',color:'#c4530f',job:'お店（取引先）に商品を提案し、置いてもらう部署',care:'取引先が欲しがっているか、売り場に置いてもらえるか'},
+ {id:'kaihatsu',name:'開発・生産部',color:'#2b4fb8',job:'商品を形にし、工場で安全に、決めた数を作る部署',care:'本当に作れるか、いつまでに作れるか、品質を守れるか'},
+ {id:'keiri',name:'経理部',color:'#5b4a3a',job:'会社のお金の出入りを記録し、お金の使い方を判断する部署',care:'お金の使い方が正しいか、予算を守れるか'}
+];
+const COND=['4月に発売','設備予算','10〜20代','コンビニ'];
+const ANS=[
+ ['A たんぱくグミ',['× 開発・企画','× 開発・経理','○','○']],
+ ['B（今のまま）',['○','○','○','× 営業・開発']],
+ ['B（ライン増設）',['○','○ 開発・経理','○','○ 営業・開発']],
+ ['C ポテトチップス',['○','○','× マーケ・企画','× 営業・企画']],
+ ['D 抹茶生チョコ',['× 開発・企画','○','× マーケ・企画','○']]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+$('#jobs').innerHTML=R.map(r=>`<div class="doc" style="--rc:${r.color}"><h3>${r.name}</h3><p style="margin:0">${r.job}。大事にするのは「${r.care}」。</p></div>`).join('');
+const mk=s=>s.startsWith('○')?`<span class="mark-ok">${s}</span>`:`<span class="mark-ng">${s}</span>`;
+$('#anstbl').innerHTML=`<thead><tr><th>候補</th>${COND.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ANS.map(a=>`<tr><td><b>${a[0]}</b></td>${a[1].map(s=>`<td>${mk(s)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* 学生用リンク */
+const ARTIFACT='https://claude.ai/artifact/3mXo77RwkvEYDD1JGKGE6b';
+const BKEY='shinshohin3-sensei-base';
+const defBase=()=>{const h=location.hostname;
+ if(!h||/claude|anthropic|usercontent|localhost/i.test(h))return ARTIFACT;
+ try{return new URL('./',location.href).href}catch(e){return ARTIFACT}};
+const getBase=()=>store.get(BKEY)||defBase();
+const LINKS=[...R.map(r=>({id:r.id,name:r.name,color:r.color})),{id:'kaigi',name:'グループのワークシート（書記用）',color:'#1a1817'},{id:'',name:'入口（全員共通・答えなし）',color:'#5b524e'}];
+const drawLinks=()=>{const b=$('#base').value.trim().split('#')[0];
+ $('#links').innerHTML=LINKS.map(l=>{const u=b+(l.id?'#'+l.id:'');return `<li style="margin-bottom:14px"><div class="row"><b style="color:${l.color}">${esc(l.name)}</b><button type="button" data-copy="${esc(u)}">リンクをコピー</button></div><code>${esc(u)}</code></li>`}).join('')};
+$('#base').value=getBase();drawLinks();
+$('#base').addEventListener('input',()=>{store.set(BKEY,$('#base').value.trim());drawLinks()});
+$('#baseReset').addEventListener('click',()=>{store.del(BKEY);$('#base').value=defBase();drawLinks()});
+$('#links').addEventListener('click',e=>{const b=e.target.closest('button[data-copy]');if(!b)return;
+ const t=b.dataset.copy;const old=b.textContent;
+ try{navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent=old,1500)}).catch(()=>{b.textContent='コピーできませんでした'})}catch(err){b.textContent='コピーできませんでした'}});
+
+/* 答え */
+$('#showAns').addEventListener('click',e=>{const a=$('#ans');a.hidden=!a.hidden;e.currentTarget.textContent=a.hidden?'答えを表示する':'答えをかくす';e.currentTarget.setAttribute('aria-expanded',String(!a.hidden))});
+
+/* タイマー */
+let left=900,tid=null;
+const draw=()=>{$('#tm').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+const stop=()=>{clearInterval(tid);tid=null;$('#tstart').textContent='スタート'};
+$('#tstart').addEventListener('click',()=>{if(tid){stop();return}
+ if(left<=0)left=+$('#tmin').value*60;
+ tid=setInterval(()=>{left--;draw();if(left<=0){stop();$('#tm').textContent='終了'}},1000);$('#tstart').textContent='一時停止'});
+$('#treset').addEventListener('click',()=>{stop();left=+$('#tmin').value*60;draw()});
+$('#tmin').addEventListener('change',()=>{if(!tid){left=+$('#tmin').value*60;draw()}});
+draw();
+}
+</script>
+</body>
+</html>

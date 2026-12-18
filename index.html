@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新商品会議の謎</title>
+<meta name="claude:search" content="オンラインで遊ぶ協力型の謎解きグループワークの学生用ページ。参加者は架空の食品メーカーの5つの部署に分かれ、自分の画面だけに出る資料と、社長との部署会議のアニメーション（読み上げつき）を見て、情報を口で伝え合い、4つの新商品候補から条件で消していき1つ選ぶ。部署画面の上に候補一覧、書記が画面共有するヒントなしのグループワークシート（消去表・結論・ふりかえり・コピー）がある。講師用の答えは別ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--panel:light-dark(#fff8f5,#2a201c);--ink:light-dark(#1a1817,#f3ebe7);--sub:light-dark(#5b524e,#c9bdb7);
+--line:light-dark(#e9c4ba,#4a3a34);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--acc:var(--claret)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:0 0 14px;font-weight:900}
+h3{font-size:19px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+small,.note{font-size:14px;color:var(--sub)}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:88px;resize:vertical}
+header.top{border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.co{font-weight:700;color:var(--sub)}
+.grid{display:grid;gap:clamp(16px,3vw,32px)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.prod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.prod svg{width:96px;height:96px}
+.tag{display:inline-block;font-weight:900;border-radius:6px;padding:0 8px;color:#fff;background:var(--ink);margin-right:6px}
+.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.role-btn{display:block;text-align:left;border:0;border-radius:14px;padding:16px 18px;color:#fff;text-decoration:none;min-height:88px}
+.role-btn b{display:block;font-size:21px}
+.role-btn span{font-size:14px;opacity:.95}
+.role-btn:hover{filter:brightness(1.1);color:#fff}
+.rules li{margin-bottom:6px}
+.hero{color:#fff}
+.hero .who{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.1;margin:4px 0 10px}
+.hero p{max-width:760px}
+.hero a{color:#fff}
+.doc{margin-bottom:16px}
+.doc h3{display:flex;gap:8px;align-items:center}
+.doc h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--rc,var(--teal));flex:none}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.say{border-left:5px solid var(--rc);padding:6px 14px;margin:14px 0;font-weight:700}
+details{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:16px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.lab{display:block;font-weight:700;margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer{font-size:clamp(56px,10vw,96px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.answer{border:3px solid var(--claret)}
+.big{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.3}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow div{flex:1 1 120px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.flow b{display:block;font-size:20px}
+.links li{margin-bottom:10px}
+.links code{font-size:13px;overflow-wrap:anywhere;color:var(--sub)}
+footer{border-top:3px solid var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.prod{grid-template-columns:72px minmax(0,1fr)}.prod svg{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.mx td,.mx th{text-align:center;vertical-align:middle}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx button{min-width:52px;min-height:44px;padding:4px 10px;font-size:20px;justify-content:center}
+.mx button.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.mx button.ng{background:var(--claret);border-color:var(--claret);color:#fff}
+.mx th input{min-width:96px;font-size:15px;padding:6px;text-align:center;font-weight:700}
+.mx td input{min-width:160px;font-size:15px;padding:6px}
+.mark-ok{color:var(--teal);font-weight:900}.mark-ng{color:var(--claret);font-weight:900}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.chip{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--pc);border-radius:12px;padding:8px 12px}
+.chip svg{width:52px;height:52px}
+.chip b{display:block;line-height:1.35}
+.chip span{display:block;font-size:14px;color:var(--sub);line-height:1.45}
+.scene{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;max-width:880px}
+.scene svg{display:block;width:100%;height:auto;background:#f7e9e2}
+.bubble{position:relative;margin:0;padding:16px 20px 14px;border-top:1.5px solid var(--line);min-height:118px}
+.bubble .who{font-weight:900;font-size:15px;color:var(--sub)}
+.bubble .who b{color:var(--sc,var(--ink))}
+.bubble .txt{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.6;white-space:pre-line}
+.sc-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 20px 16px}
+.sc-ctrl label{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:700;min-height:44px}
+.sc-ctrl input[type=checkbox]{width:20px;height:20px}
+.sc-ctrl .cnt{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.talk .mouth{animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
+.nameplate rect{fill:#fff;stroke:#3b2a20;stroke-width:2}
+.nameplate.on rect{fill:#ffd34d}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.script li{margin-bottom:6px}
+.callout{background:var(--panel);border:2px dashed var(--teal);border-radius:14px;padding:14px 18px}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:20px">
+  <div class="wrap">
+    <div>
+      <div class="co">はるかぜ食品 新商品会議</div>
+      <h1>新商品会議の謎</h1>
+    </div>
+    <nav class="row"><a class="btn" href="#top">入口へ</a></nav>
+  </div>
+</header>
+
+<!-- 入口 -->
+<main id="v-top" class="view">
+  <section class="band"><div class="wrap grid g2">
+    <div>
+      <h2>4つの候補から、来年4月に出す新商品を1つ決めてください</h2>
+      <p>あなたたちは、お菓子と冷凍食品をつくる「はるかぜ食品」（社員300人）の社員です。社長から指示が届きました。</p>
+      <p class="say" style="--rc:var(--ink)">「来年4月に新商品を1つ出したい。会社の条件を全部満たすものを選び、なぜそれなのかを説明してほしい」</p>
+      <p>4つの候補のうち、条件を全部満たすのは1つだけ。手がかりは部署ごとにバラバラに配られています。<b>自分の部署の画面は自分しか見られません。</b>話して伝え合わないと、答えは出ません。</p>
+      <h3>ルール</h3>
+      <ul class="rules">
+        <li>自分の部署の画面を見せる、写真やスクショを送るのは禁止。<b>口で（チャットの文字でも可）伝える</b>のはOK。</li>
+        <li>書記の人は「グループのワークシート」を開いて画面共有します。ワークシートにはヒントがのっていないので、共有してOK。</li>
+        <li>結論は「どの商品か」と「ほかの3つがダメな理由」をセットで出す。</li>
+        <li>出てくる会社・商品・数字はすべて架空です。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>4つの候補</h3>
+      <div class="grid" id="prods"></div>
+    </div>
+  </div></section>
+  <section class="band" style="background:var(--panel);border-block:1.5px solid var(--line)"><div class="wrap">
+    <h2>自分の部署を選んで、資料を開く</h2>
+    <p class="note">講師から言われた部署を選んでください。部署の画面では、社長との部署会議のようすを見られます。</p>
+    <div class="roles" id="rolebtns"></div>
+    <div class="callout" style="margin-top:20px">
+      <h3>書記の人へ</h3>
+      <p>部署の画面とは別に、<a href="#kaigi" target="_blank" rel="noopener">グループのワークシート</a>を新しいタブで開き、そのタブだけを画面共有してください。みんなの話を聞きながら書き込みます。</p>
+    </div>
+  </div></section>
+</main>
+
+<!-- 部署 -->
+<main id="v-role" class="view" hidden>
+  <section class="band hero" id="rhero" style="padding-block:clamp(18px,3vw,36px)"></section>
+  <section class="band" style="padding-bottom:0"><div class="wrap">
+    <h2 style="font-size:20px;margin-bottom:10px">4つの候補</h2>
+    <div class="strip" id="strip"></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>社長との部署会議</h2>
+    <p class="note">再生を押すと、社長とあなたの部署の部長が話し始めます。会議で何が話されたかを、ほかの部署に伝えましょう。</p>
+    <div class="scene">
+      <svg id="scsvg" viewBox="0 0 640 280" role="img" aria-label="会議室で社長と部長が向かい合って話している"></svg>
+      <div class="bubble" id="bubble" style="--sc:var(--ink)">
+        <div class="who" id="bwho">会議の前</div>
+        <div class="txt" id="btxt" aria-hidden="true">▶ 再生を押すと、会議が始まります。</div>
+        <div class="sr" id="blive" aria-live="polite"></div>
+      </div>
+      <div class="sc-ctrl">
+        <button type="button" id="scPlay">▶ 再生</button>
+        <button type="button" id="scPrev" aria-label="前のせりふ">前へ</button>
+        <button type="button" id="scNext" aria-label="次のせりふ">次へ</button>
+        <button type="button" id="scTop">最初から</button>
+        <label><input type="checkbox" id="scVoice"> 声で読み上げる</label>
+        <span class="cnt" id="scCnt"></span>
+      </div>
+    </div>
+    <details style="margin-top:14px;max-width:880px">
+      <summary>会議のせりふを全部読む</summary>
+      <ol class="script" id="script"></ol>
+    </details>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap grid g2">
+    <div>
+      <h2>あなたの手元の資料</h2>
+      <div id="rdocs"></div>
+    </div>
+    <div>
+      <h2>自分用メモ</h2>
+      <p class="note">この画面にだけ保存されます。グループの表は、書記の人が共有するワークシートに書きます。</p>
+      <label class="lab" for="m-self">ほかの部署から聞いたこと、自分が言い忘れていないこと</label>
+      <textarea id="m-self" style="min-height:180px"></textarea>
+      <div class="callout" style="margin-top:16px">
+        <p style="margin:0">あなたが書記なら、<a href="#kaigi" target="_blank" rel="noopener">グループのワークシート</a>を新しいタブで開いて、そのタブを画面共有してください。</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- グループのワークシート -->
+<main id="v-kaigi" class="view" hidden>
+  <section class="band"><div class="wrap">
+    <h2>グループのワークシート</h2>
+    <p>書記の人がこの画面を画面共有して、みんなの話を聞きながら書き込みます。<b>部署のヒントはのっていない</b>ので、共有して大丈夫です。</p>
+    <div class="strip" id="strip2" style="margin:16px 0 24px"></div>
+    <div class="grid g2">
+      <div>
+        <h3>1. わかった条件を書いて、表を埋める</h3>
+        <p class="note">条件がわかったら上の空欄に書きます。マスを押すと ？ → ○ → × の順に変わります。右の欄に「だれの情報か」を書いておくと、あとで説明しやすくなります。</p>
+        <div class="scroll"><table class="mx"><thead id="kh"></thead><tbody id="kb"></tbody></table></div>
+      </div>
+      <div>
+        <h3>2. 話し合いのメモ</h3>
+        <label class="lab" for="k-free">出てきた情報、気になること</label>
+        <textarea id="k-free" style="min-height:140px" placeholder="例：営業部「Bはコンビニが1か月20万個ほしい」"></textarea>
+        <h3 style="margin-top:20px">3. グループの結論</h3>
+        <label class="lab" for="k-pick">選んだ商品</label>
+        <input id="k-pick" placeholder="例：〇〇を選ぶ">
+        <label class="lab" for="k-why">その理由（ほかの3つがダメな理由も）</label>
+        <textarea id="k-why"></textarea>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">4. ふりかえり（答え合わせのあとで）</h3>
+    <div class="grid g3">
+      <div><label class="lab" for="k-r1">答えが見えた瞬間は？ だれのどの情報がきっかけだった？</label><textarea id="k-r1"></textarea></div>
+      <div><label class="lab" for="k-r2">聞かれるまで出てこなかった情報は？ どうすれば早く出せた？</label><textarea id="k-r2"></textarea></div>
+      <div><label class="lab" for="k-r3">メンバーそれぞれの「やってみたい部署」とその理由</label><textarea id="k-r3"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button id="kCopy" type="button">ワークシートをまとめてコピー</button>
+      <button id="kClear" type="button">全部消す</button>
+      <span id="kMsg" class="note" aria-live="polite"></span>
+    </div>
+    <p class="note" style="margin-top:8px">書き込んだ内容は、この画面（このブラウザ）にだけ保存されます。提出するときは、コピーして提出先に貼り付けてください。</p>
+  </div></section>
+</main>
+
+<footer class="band" style="padding-block:18px"><div class="wrap note">会社・商品・数字はすべて授業用の架空のものです。</div></footer>
+
+<script>
+{
+const P=[
+ {k:'A',name:'たんぱくグミ「ぐみプロ」',short:'たんぱくグミ',d:'1袋でたんぱく質10g。手軽に食べられる高たんぱくのグミ。',c:'#0d7680',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M24 10h48l6 74H18z" fill="#0d7680"/><path d="M24 10h48l1 10H23z" fill="#095a62"/><circle cx="40" cy="52" r="9" fill="#ffd34d"/><circle cx="57" cy="47" r="8" fill="#ff7aa5"/><circle cx="52" cy="64" r="8" fill="#fff"/></svg>'},
+ {k:'B',name:'冷凍スイーツ「ひんやりチーズケーキバー」',short:'冷凍チーズケーキバー',d:'棒つきで食べられる、冷凍のチーズケーキ。コンビニの冷凍ケース向け。',c:'#c4530f',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="44" y="60" width="8" height="30" rx="3" fill="#d9b48a"/><rect x="26" y="8" width="44" height="58" rx="10" fill="#f7e2a8"/><rect x="26" y="50" width="44" height="16" rx="6" fill="#b97a3c"/><path d="M30 20h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'},
+ {k:'C',name:'ご当地ポテトチップス「瀬戸内レモン塩」',short:'ご当地ポテトチップス',d:'地元産のレモンを使った、お土産向けのポテトチップス。',c:'#2b4fb8',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M20 8q28 6 56 0l-4 40 4 40q-28-6-56 0l4-40z" fill="#2b4fb8"/><ellipse cx="48" cy="48" rx="17" ry="12" fill="#ffd400"/><ellipse cx="48" cy="48" rx="11" ry="7" fill="#fff4a8"/></svg>'},
+ {k:'D',name:'チョコレート「大人の抹茶生チョコ」',short:'抹茶生チョコ',d:'濃い抹茶を使った、少し高級な生チョコ。',c:'#4d6b2f',svg:'<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="22" width="72" height="56" rx="8" fill="#3b2a20"/><g fill="#6f8f3a"><rect x="20" y="30" width="16" height="16" rx="3"/><rect x="40" y="30" width="16" height="16" rx="3"/><rect x="60" y="30" width="16" height="16" rx="3"/><rect x="20" y="52" width="16" height="16" rx="3"/><rect x="40" y="52" width="16" height="16" rx="3"/><rect x="60" y="52" width="16" height="16" rx="3"/></g></svg>'}
+];
+const R=[
+ {id:'kikaku',name:'経営企画部',color:'#990f3d',job:'会社全体の方向を考え、判断の「ものさし」をつくる部署',
+  care:'会社のルールと将来の方向に合っているか',
+  say:'「好みではなく、条件で決めましょう」',
+  docs:[
+   ['社長と決めた4つの条件','<p>次の4つを<b>全部</b>満たす商品を選ぶ。</p><ol><li><b>来年4月に発売できる</b>こと（今から6か月後）</li><li>新しい設備が必要なら、<b>設備予算の範囲内</b>であること（予算の金額は経理部が管理している）</li><li>会社の目標「<b>10〜20代の新しいお客さんを増やす</b>」に合うこと</li><li><b>全国のコンビニに置いてもらえる</b>こと（今年の売上目標のため）</li></ol>'],
+   ['補足','<p>今のはるかぜ食品のお客さんは40代以上が中心。若い世代のお客さんを増やすことが、これから3年間の一番の課題。</p>']
+  ],
+  scene:[
+   ['社長','来年4月に、新商品を1つ出したい。どうやって決めるか、条件を整理してくれるかな。'],
+   ['部長','はい。条件は4つです。\nまず、来年4月に発売できること。今から6か月後です。'],
+   ['部長','2つめ。新しい設備がいるなら、設備予算の範囲内であること。予算の金額は、経理部が管理しています。'],
+   ['部長','3つめ。10代から20代の新しいお客さんを増やせること。今のお客さんは、40代以上が中心ですから。'],
+   ['部長','4つめ。全国のコンビニに置いてもらえること。今年の売上目標のためです。'],
+   ['社長','4つ全部を満たすものを選ぶ、ということだね。みんなの意見をまとめてくれ。頼んだよ。']
+  ]},
+ {id:'marke',name:'マーケティング部',color:'#0d7680',job:'市場とお客さんの気持ちを調べ、売れる仕組みを考える部署',
+  care:'お客さんに選ばれるか、話題になるか',
+  say:'「伸びている市場に出るべき。20代にいちばん人気なのはA」',
+  docs:[
+   ['それぞれの商品を買いそうなお客さん','<div class="scroll"><table><tr><th>商品</th><th>中心になるお客さん</th></tr><tr><td>A ぐみプロ</td><td>10〜20代（部活・ジム帰りの学生）</td></tr><tr><td>B チーズケーキバー</td><td>20代（仕事帰りの「ごほうび」）</td></tr><tr><td>C 瀬戸内レモン塩</td><td>50代以上（旅行のお土産）</td></tr><tr><td>D 抹茶生チョコ</td><td>30〜40代（自分へのちょっといいもの）</td></tr></table></div>'],
+   ['20代500人への調査「買ってみたい」の順位','<ol><li>A ぐみプロ</li><li>B チーズケーキバー</li><li>D 抹茶生チョコ</li><li>C 瀬戸内レモン塩</li></ol>'],
+   ['市場の動き','<p>高たんぱく食品の市場は、去年より3割伸びている。いま一番勢いがある。</p>']
+  ],
+  scene:[
+   ['社長','4つの候補のうち、どれが若い人に受けそうかな。'],
+   ['部長','買いそうなお客さんを調べました。Aのたんぱくグミは10代から20代の学生、Bのチーズケーキバーは20代の社会人です。'],
+   ['部長','Cのポテトチップスは、50代以上の方がお土産に買うもの。Dの抹茶生チョコは、30代から40代が中心です。'],
+   ['部長','20代500人に「買ってみたい」を聞くと、1位がA、2位がB、3位がD、4位がCでした。'],
+   ['部長','それに、高たんぱく食品の市場は去年より3割伸びています。わたしたちは、Aを推したいです。'],
+   ['社長','なるほど、勢いがあるのはAか。ほかの部署の話も聞いて決めよう。']
+  ]},
+ {id:'eigyo',name:'営業部',color:'#c4530f',job:'お店（取引先）に商品を提案し、置いてもらう部署',
+  care:'取引先が欲しがっているか、売り場に置いてもらえるか',
+  say:'「お店が欲しがっているものを出したい。Bは取引先の期待が大きい」',
+  docs:[
+   ['取引先の声','<ul><li><b>A：</b>大手コンビニ「全国の店に置きたい」</li><li><b>B：</b>大手コンビニ2社「来春、冷凍スイーツ売り場を広げる。全国の店に置きたい。ただし<b>1か月に20万個</b>そろえられることが条件」</li><li><b>C：</b>駅・空港の売店と地方スーパー「お土産用にほしい」。コンビニは「ご当地ものは置かない」</li><li><b>D：</b>大手コンビニ「春のチョコ売り場に置きたい」</li></ul>'],
+   ['営業部のひとこと','<p>お店との約束を守れないと、次から取引してもらえなくなる。そろえられない数は約束できない。</p>']
+  ],
+  scene:[
+   ['社長','お店の反応はどうだった？'],
+   ['部長','Aは、大手コンビニが「全国の店に置きたい」と言ってくれました。'],
+   ['部長','Bは期待が大きいです。大手コンビニ2社が、来年の春に冷凍スイーツの売り場を広げるそうです。ただし、1か月に20万個そろえられることが条件です。'],
+   ['部長','Cは、駅や空港の売店、地方のスーパーがほしいと。でもコンビニは「ご当地ものは置かない」そうです。'],
+   ['部長','Dは、大手コンビニが「春のチョコ売り場に置きたい」と言っています。'],
+   ['社長','約束した数をそろえられないと、どうなる？'],
+   ['部長','次から取引してもらえなくなります。そろえられない数は、約束できません。'],
+   ['社長','約束を守れるかが大事だね。わかった。']
+  ]},
+ {id:'kaihatsu',name:'開発・生産部',color:'#2b4fb8',job:'商品を形にし、工場で安全に、決めた数を作る部署',
+  care:'本当に作れるか、いつまでに作れるか、品質を守れるか',
+  say:'「無理なスケジュールは品質トラブルのもと。作れる計画にしてほしい」',
+  docs:[
+   ['工場で作れるか','<ul><li><b>A：</b>今の工場では作れない。新しい機械が必要。<b>費用8,000万円、届いて動かせるまで9か月</b>。</li><li><b>B：</b>今の冷凍ラインで作れる。ただしほかの商品と一緒に使っているので、<b>1か月に10万個まで</b>。</li><li><b>C：</b>今のポテトチップスのラインで作れる。新しい設備はいらない。</li><li><b>D：</b>チョコのラインは<b>3月までバレンタイン商品で埋まっている</b>。作り始められるのは4月からで、お店に並ぶのは5月。</li></ul>'],
+   ['社内でまだ検討中の案','<p>冷凍ラインを1本増やすことはできる。<b>費用2,500万円、5か月で完成</b>。増やすと、Bは<b>1か月に25万個まで</b>作れる。</p>']
+  ],
+  scene:[
+   ['社長','4つの候補、工場では作れそうかな。'],
+   ['部長','Aは、今の工場では作れません。新しい機械が必要で、費用は8,000万円。届いて動かせるまで9か月かかります。'],
+   ['部長','Bは、今の冷凍ラインで作れます。ただ、ほかの商品と一緒に使っているので、1か月に10万個までです。'],
+   ['部長','Cは、今のポテトチップスのラインで作れます。新しい設備はいりません。'],
+   ['部長','Dは、チョコのラインが3月までバレンタイン商品で埋まっています。お店に並ぶのは5月になります。'],
+   ['社長','ほかに、何か考えていることはある？'],
+   ['部長','……まだ社内で検討中ですが、冷凍ラインを1本増やす案はあります。費用2,500万円、5か月で完成。増やすと、Bは1か月に25万個まで作れます。'],
+   ['社長','そうか。それも覚えておこう。']
+  ]},
+ {id:'keiri',name:'経理部',color:'#5b4a3a',job:'会社のお金の出入りを記録し、お金の使い方を判断する部署',
+  care:'お金の使い方が正しいか、予算を守れるか',
+  say:'「話題性より、予算を守れるかを見たい」',
+  docs:[
+   ['今年度の設備予算','<p>今年度の設備予算は5,000万円だったが、そのうち2,000万円はすでに工場の修理に使った。<b>残りは3,000万円</b>。これを超える設備は買えない。</p>'],
+   ['経理部のひとこと','<p>予算を超える買い物は、どんなに売れそうでも来年度まで待ってもらうしかない。</p>']
+  ],
+  scene:[
+   ['社長','新しい設備に使えるお金は、あとどれくらい残っている？'],
+   ['部長','今年度の設備予算は5,000万円でした。でも、そのうち2,000万円は、もう工場の修理に使っています。'],
+   ['部長','残りは3,000万円です。これを超える設備は、今年度は買えません。'],
+   ['社長','どんなに売れそうな商品でも？'],
+   ['部長','はい。予算を超える買い物は、来年度まで待ってもらうしかありません。'],
+   ['社長','3,000万円が上限だね。わかった。']
+  ]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const copyText=(t,msg,ok)=>{try{navigator.clipboard.writeText(t).then(()=>msg.textContent=ok).catch(()=>msg.textContent='コピーできませんでした。手で選んでコピーしてください')}catch(e){msg.textContent='コピーできませんでした。手で選んでコピーしてください'}};
+
+/* 候補 */
+$('#prods').innerHTML=P.map(p=>`<div class="card prod">${p.svg}<div><h3><span class="tag" style="background:${p.c}">${p.k}</span>${p.name}</h3><p style="margin:0">${p.d}</p></div></div>`).join('');
+const stripHTML=P.map(p=>`<div class="chip" style="--pc:${p.c}">${p.svg}<div><b><span class="tag" style="background:${p.c}">${p.k}</span>${p.short}</b><span>${p.d}</span></div></div>`).join('');
+$('#strip').innerHTML=stripHTML;$('#strip2').innerHTML=stripHTML;
+$('#rolebtns').innerHTML=R.map(r=>`<a class="role-btn" style="background:${r.color}" href="#${r.id}"><b>${r.name}</b><span>${r.job}</span></a>`).join('');
+
+/* 会議シーン */
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasVoice='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+if(!hasVoice){$('#scVoice').closest('label').hidden=true}
+const person=(id,x,suit,hair,glasses,label)=>`
+ <g id="${id}">
+  <path d="M${x-78} 262 Q${x-74} 182 ${x} 176 Q${x+74} 182 ${x+78} 262 Z" fill="${suit}"/>
+  <path d="M${x-20} 178 L${x} 210 L${x+20} 178 Z" fill="#fff"/>
+  <path d="M${x-6} 184 L${x+6} 184 L${x+9} 232 L${x} 242 L${x-9} 232 Z" fill="${id==='p-shacho'?'#990f3d':'#1a1817'}"/>
+  <rect x="${x-12}" y="150" width="24" height="30" rx="8" fill="#f1c7a8"/>
+  <ellipse cx="${x}" cy="124" rx="36" ry="40" fill="#f6d2b6"/>
+  ${hair}
+  <circle cx="${x-13}" cy="126" r="4" fill="#1a1817"/><circle cx="${x+13}" cy="126" r="4" fill="#1a1817"/>
+  ${glasses?`<g fill="none" stroke="#3b2a20" stroke-width="2.5"><circle cx="${x-13}" cy="126" r="10"/><circle cx="${x+13}" cy="126" r="10"/><path d="M${x-3} 126h6"/></g>`:''}
+  <ellipse class="mouth" cx="${x}" cy="148" rx="8" ry="4" fill="#8c2f2f"/>
+  <g class="nameplate" id="${id}-np"><rect x="${x-54}" y="212" width="108" height="34" rx="6"/><text x="${x}" y="235" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1817">${label}</text></g>
+ </g>`;
+const drawScene=r=>{
+ const hairS=`<path d="M164 112 Q166 78 200 78 Q234 78 236 112 Q228 94 200 94 Q172 94 164 112Z" fill="#c9c4bf"/><path d="M164 112 q-4 16 2 26M236 112 q4 16 -2 26" stroke="#c9c4bf" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ const hairB=`<path d="M402 120 Q400 80 440 78 Q480 80 478 120 Q470 98 440 96 Q410 98 402 120Z" fill="#2a201c"/>`;
+ $('#scsvg').innerHTML=`
+  <rect width="640" height="280" fill="#f7e9e2"/>
+  <rect x="24" y="22" width="120" height="96" rx="6" fill="#bfe3ec" stroke="#fff" stroke-width="6"/><path d="M84 22v96M24 70h120" stroke="#fff" stroke-width="4"/>
+  <rect x="245" y="12" width="150" height="66" rx="6" fill="#fff" stroke="#d9bfb4" stroke-width="3"/>
+  <text x="320" y="38" text-anchor="middle" font-size="14" fill="#5b524e">部署会議</text>
+  <text x="320" y="64" text-anchor="middle" font-size="17" font-weight="900" fill="${r.color}">${r.name}</text>
+  <rect x="512" y="40" width="96" height="70" rx="6" fill="#efd9cf"/><path d="M528 96l18-24 14 14 16-22 16 32" stroke="${r.color}" stroke-width="4" fill="none"/>
+  ${person('p-shacho',200,'#2f3a55',hairS,true,'社長')}
+  ${person('p-bucho',440,r.color,hairB,false,'部長')}
+  <rect x="0" y="252" width="640" height="28" fill="#8a5a3c"/><rect x="0" y="252" width="640" height="6" fill="#a8734f"/>`;
+};
+let SC=[],scI=-1,playing=false,tType=null,tWait=null,curRole=null;
+const scStopTimers=()=>{clearInterval(tType);clearTimeout(tWait);tType=tWait=null;if(hasVoice){try{speechSynthesis.cancel()}catch(e){}}};
+const setTalk=w=>{['p-shacho','p-bucho'].forEach(id=>{const g=document.getElementById(id);if(g)g.classList.toggle('talk',w===id)})};
+const setPlate=w=>{['p-shacho','p-bucho'].forEach(id=>{const g=document.getElementById(id+'-np');if(g)g.classList.toggle('on',w===id)})};
+const scUI=()=>{$('#scPlay').textContent=playing?'一時停止':(scI>=SC.length-1&&scI>=0?'▶ もう一度':'▶ 再生');$('#scCnt').textContent=scI<0?`全${SC.length}せりふ`:`${scI+1} / ${SC.length}`;$('#scPrev').disabled=scI<=0;$('#scNext').disabled=scI>=SC.length-1};
+const afterLine=()=>{setTalk(null);if(!playing)return;
+ if(scI>=SC.length-1){playing=false;scUI();return}
+ tWait=setTimeout(()=>showLine(scI+1),900)};
+const showLine=i=>{scStopTimers();scI=i;const [who,t]=SC[i];const id=who==='社長'?'p-shacho':'p-bucho';
+ const label=who==='社長'?'社長':curRole.name+'の部長';
+ $('#bubble').style.setProperty('--sc',who==='社長'?'#2f3a55':curRole.color);
+ $('#bwho').innerHTML=`<b>${esc(label)}</b>`;$('#blive').textContent=label+'：'+t;
+ setPlate(id);setTalk(id);scUI();
+ const box=$('#btxt');const useVoice=playing&&hasVoice&&$('#scVoice').checked;
+ let typedDone=false,spoken=!useVoice;
+ const finish=()=>{if(typedDone&&spoken){if(!useVoice)tWait=setTimeout(afterLine,1200+t.length*35);else afterLine()}};
+ if(useVoice){try{const u=new SpeechSynthesisUtterance(t.replace(/\n/g,' '));u.lang='ja-JP';u.rate=1.05;u.pitch=who==='社長'?0.8:1.15;
+   const v=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));if(v.length)u.voice=v[who==='社長'?0:Math.min(1,v.length-1)];
+   u.onend=()=>{spoken=true;finish()};u.onerror=()=>{spoken=true;finish()};speechSynthesis.speak(u)}catch(e){spoken=true}}
+ if(reduce){box.textContent=t;typedDone=true;if(!useVoice)setTalk(null);finish();return}
+ let n=0;box.textContent='';
+ tType=setInterval(()=>{n+=1;box.textContent=t.slice(0,n);if(n>=t.length){clearInterval(tType);tType=null;typedDone=true;if(!useVoice)setTalk(null);finish()}},55);
+};
+const scReset=()=>{scStopTimers();playing=false;scI=-1;setTalk(null);setPlate(null);$('#bwho').textContent='会議の前';$('#btxt').textContent='▶ 再生を押すと、会議が始まります。';$('#blive').textContent='';scUI()};
+$('#scPlay').addEventListener('click',()=>{
+ if(playing){playing=false;scStopTimers();setTalk(null);if(scI>=0)$('#btxt').textContent=SC[scI][1];scUI();return}
+ playing=true;showLine(scI<0||scI>=SC.length-1?0:scI+1)});
+$('#scNext').addEventListener('click',()=>{if(scI<SC.length-1){showLine(scI+1)}});
+$('#scPrev').addEventListener('click',()=>{if(scI>0){showLine(scI-1)}});
+$('#scTop').addEventListener('click',()=>{const p=playing;scReset();if(p){playing=true;showLine(0)}});
+
+/* 自分用メモ */
+const selfKey=()=>'shinshohin3-self-'+curRole.id;
+$('#m-self').addEventListener('input',()=>{if(curRole)store.set(selfKey(),$('#m-self').value)});
+
+/* グループのワークシート */
+const KKEY='shinshohin3-kaigi';
+const MARK=['？','○','×'];const CLS=['','ok','ng'];
+$('#kh').innerHTML=`<tr><th>候補</th>${[1,2,3,4].map(j=>`<th><input id="kc-${j}" placeholder="条件${j}" aria-label="条件${j}の名前"></th>`).join('')}<th>だれの情報？ メモ</th></tr>`;
+$('#kb').innerHTML=P.map((p,i)=>`<tr><td><b><span class="tag" style="background:${p.c}">${p.k}</span></b></td>${[1,2,3,4].map(j=>`<td><button type="button" id="kx-${i}-${j}" data-v="0" aria-label="${p.k}の条件${j}">？</button></td>`).join('')}<td><input id="kn-${i}" aria-label="${p.k}のメモ" placeholder="例：開発「9か月」"></td></tr>`).join('');
+const setX=(b,v)=>{b.dataset.v=v;b.textContent=MARK[v];b.className=CLS[v]};
+const kFields=()=>[...document.querySelectorAll('#v-kaigi input, #v-kaigi textarea')];
+const kSave=()=>{const d={};kFields().forEach(f=>d[f.id]=f.value);document.querySelectorAll('#kb button').forEach(b=>d[b.id]=+b.dataset.v);store.set(KKEY,d)};
+const kLoad=()=>{const d=store.get(KKEY)||{};kFields().forEach(f=>f.value=d[f.id]||'');document.querySelectorAll('#kb button').forEach(b=>setX(b,d[b.id]||0))};
+$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setX(b,(+b.dataset.v+1)%3);kSave()});
+$('#v-kaigi').addEventListener('input',kSave);
+$('#kCopy').addEventListener('click',()=>{
+ const c=[1,2,3,4].map(j=>$('#kc-'+j).value||('条件'+j));
+ const rows=P.map((p,i)=>`${p.k}：`+[1,2,3,4].map(j=>`${c[j-1]} ${MARK[+$('#kx-'+i+'-'+j).dataset.v]}`).join(' / ')+($('#kn-'+i).value?`（${$('#kn-'+i).value}）`:''));
+ const t=['【新商品会議 グループのワークシート】',...rows,'','メモ：'+$('#k-free').value,'結論：'+$('#k-pick').value,'理由：'+$('#k-why').value,'','ふりかえり1：'+$('#k-r1').value,'ふりかえり2：'+$('#k-r2').value,'ふりかえり3：'+$('#k-r3').value].join('\n');
+ copyText(t,$('#kMsg'),'コピーしました。提出先に貼り付けてください')});
+let clearArm=null;
+$('#kClear').addEventListener('click',e=>{const b=e.currentTarget;
+ if(!clearArm){b.textContent='もう一度押すと消えます';clearArm=setTimeout(()=>{b.textContent='全部消す';clearArm=null},3000);return}
+ clearTimeout(clearArm);clearArm=null;b.textContent='全部消す';store.del(KKEY);kLoad();$('#kMsg').textContent='消しました'});
+
+/* 画面の切り替え */
+const show=()=>{const h=location.hash.slice(1);const r=R.find(x=>x.id===h);
+ scReset();
+ document.querySelectorAll('.view').forEach(v=>v.hidden=true);
+ if(r){curRole=r;$('#v-role').hidden=false;
+  $('#rhero').style.background=r.color;
+  $('#rhero').innerHTML=`<div class="wrap"><div>あなたの担当は</div><div class="who">${r.name}</div><p>${r.job}です。大事にしているのは「${r.care}」。</p><p class="say" style="--rc:#fff;margin-bottom:6px">会議で言いたくなること：${r.say}</p><p style="margin:0">この画面は、あなたしか見られません。必要だと思うことを、言葉でほかの部署に伝えてください。</p></div>`;
+  $('#rdocs').innerHTML=r.docs.map(d=>`<div class="card doc" style="--rc:${r.color}"><h3>${d[0]}</h3>${d[1]}</div>`).join('');
+  SC=r.scene;drawScene(r);
+  $('#script').innerHTML=SC.map(s=>`<li><b>${s[0]==='社長'?'社長':'部長'}：</b>${esc(s[1]).replace(/\n/g,'')}</li>`).join('');
+  scUI();
+  $('#m-self').value=store.get(selfKey())||'';
+ }else if(h==='kaigi'){curRole=null;$('#v-kaigi').hidden=false;kLoad()}
+ else{curRole=null;$('#v-top').hidden=false}
+ try{window.scrollTo(0,0)}catch(e){}};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
